@@ -4,6 +4,11 @@
 
 A car rental booking API built with Node.js, Express, MongoDB and Stripe, and packaged for AWS ECS Fargate.
 
+**Praveen Aluru**
+
+> **View only.** © 2026 Praveen Aluru. You are welcome to read this project, but please do not copy or reuse it without
+> permission. See [LICENSE](LICENSE), which also covers the original team's share of the work.
+
 It began as a three-person graduate project at the University of Central Missouri in 2023. In December 2026 I went
 back to it and rebuilt the parts that would not survive real use: the booking and payment flow, security, tests and
 deployment.
@@ -108,6 +113,8 @@ fake payments.
 
 The API is now at `http://localhost:8000`. To run everything in containers instead, use `docker compose up --build`.
 
+`npm run reconcile` runs the payment check by hand. On AWS it is scheduled.
+
 ### Try a booking
 
 ```bash
@@ -165,6 +172,7 @@ src/
   middleware/      authentication, validation, errors
 scripts/           create an admin, add sample cars, reconcile payments
 infra/             CloudFormation templates
+docs/              architecture, API, deployment and project history
 test/              unit and integration tests
 ```
 
@@ -178,7 +186,3 @@ the code as we submitted it, with the Stripe key removed. Files were moved with 
 - Cards that need an extra bank check (3-D Secure) are declined. Supporting them needs a web interface.
 - The login limit is counted per task, so with several tasks the real limit is higher. A shared store would fix that.
 - The Stripe code has not been run against Stripe's own test environment.
-
-## License
-
-View only. See [LICENSE](LICENSE).
