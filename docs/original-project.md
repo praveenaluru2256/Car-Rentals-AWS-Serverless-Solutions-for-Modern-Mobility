@@ -42,6 +42,6 @@ use any of them, so this repository does not claim them. bcrypt is used now.
 
 ## What is new
 
-Everything after the `coursework-original` tag. The aim, the three resources, the API paths, the data fields and the
+Everything after the [first commit](https://github.com/praveenaluru2256/car-rental-platform/commit/c3528e6c5c66631e0f6f7535113e40823ffdd700). The aim, the three resources, the API paths, the data fields and the
 AWS design come from the original. The booking flow, authentication, validation, tests, container files, CI and
 CloudFormation templates are new.

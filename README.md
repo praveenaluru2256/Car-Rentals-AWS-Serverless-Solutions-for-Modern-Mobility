@@ -1,5 +1,7 @@
 # Car Rental Platform
 
+[![CI](https://github.com/praveenaluru2256/car-rental-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/praveenaluru2256/car-rental-platform/actions/workflows/ci.yml)
+
 A car rental booking API built with Node.js, Express, MongoDB and Stripe, and packaged for AWS ECS Fargate.
 
 It began as a three-person graduate project at the University of Central Missouri in 2023. In December 2026 I went
@@ -166,8 +168,8 @@ infra/             CloudFormation templates
 test/              unit and integration tests
 ```
 
-The first commit, tagged `coursework-original`, is the code as we submitted it, with the Stripe key removed. Files were
-moved with `git mv`, so their history is intact.
+The [first commit](https://github.com/praveenaluru2256/car-rental-platform/commit/c3528e6c5c66631e0f6f7535113e40823ffdd700) is
+the code as we submitted it, with the Stripe key removed. Files were moved with `git mv`, so their history is intact.
 
 ## Limitations and next steps
 
