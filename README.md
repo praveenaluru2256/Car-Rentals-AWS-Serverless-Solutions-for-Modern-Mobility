@@ -185,4 +185,5 @@ the code as we submitted it, with the Stripe key removed. Files were moved with 
 - Customers cannot cancel a confirmed booking yet. That needs a refund policy first.
 - Cards that need an extra bank check (3-D Secure) are declined. Supporting them needs a web interface.
 - The login limit is counted per task, so with several tasks the real limit is higher. A shared store would fix that.
+- The CloudWatch alarms show in the AWS console but do not email anyone yet.
 - The Stripe code has not been run against Stripe's own test environment.

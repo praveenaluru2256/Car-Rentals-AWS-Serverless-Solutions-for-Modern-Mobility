@@ -49,5 +49,6 @@ With fake payments, `tok_chargeDeclined` simulates a declined card and `tok_time
 | 404 | `NOT_FOUND`, `CAR_NOT_FOUND` |
 | 409 | `SLOT_UNAVAILABLE`, `PRICE_CHANGED`, `BOOKING_IN_PROGRESS`, `BOOKING_EXPIRED`, `IDEMPOTENCY_KEY_REUSED`, `CAR_HAS_BOOKINGS`, `EMAIL_TAKEN` |
 | 429 | `TOO_MANY_ATTEMPTS` |
+| 500 | `INTERNAL_ERROR`: unexpected failure; quote the `requestId` when looking it up in the logs |
 | 502 | `PAYMENT_PROVIDER_ERROR`: nothing was charged |
 | 503 | `PAYMENT_UNCONFIRMED`: do not pay again; the booking will be settled automatically |
