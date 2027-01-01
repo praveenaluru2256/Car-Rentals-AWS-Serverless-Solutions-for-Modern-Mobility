@@ -1,6 +1,6 @@
 # Car Rentals: AWS Serverless Solutions for Modern Mobility
 
-[![CI](https://github.com/praveenaluru2256/car-rental-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/praveenaluru2256/car-rental-platform/actions/workflows/ci.yml)
+[![CI](https://github.com/praveenaluru2256/Car-Rentals-AWS-Serverless-Solutions-for-Modern-Mobility/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/praveenaluru2256/Car-Rentals-AWS-Serverless-Solutions-for-Modern-Mobility/actions/workflows/ci.yml)
 
 A car rental booking API built with Node.js, Express, MongoDB and Stripe, and packaged for AWS ECS Fargate.
 
@@ -176,7 +176,7 @@ docs/              architecture, API, deployment and project history
 test/              unit and integration tests
 ```
 
-The [first commit](https://github.com/praveenaluru2256/car-rental-platform/commit/c3528e6c5c66631e0f6f7535113e40823ffdd700) is
+The [first commit](https://github.com/praveenaluru2256/Car-Rentals-AWS-Serverless-Solutions-for-Modern-Mobility/commit/c3528e6c5c66631e0f6f7535113e40823ffdd700) is
 the code as we submitted it, with the Stripe key removed. Files were moved with `git mv`, so their history is intact.
 
 ## Limitations and next steps
