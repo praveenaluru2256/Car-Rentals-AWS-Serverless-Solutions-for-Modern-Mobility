@@ -1,26 +1,42 @@
-const express = require("express");
-const path = require("path");
-const app = express();
-const dbConnection = require("./Db/db");
-var cors = require("cors");
-app.use(cors());
+const { createApp } = require("./app");
+const { loadConfig } = require("./config");
+const { connectDb, disconnectDb } = require("./db/connection");
+const { createPaymentGateway } = require("./services/paymentGateway");
+const { createLogger } = require("./utils/logger");
 
-app.use(express.json());
+const SHUTDOWN_LIMIT_MS = 25_000; // ECS sends SIGKILL 30 seconds after SIGTERM
 
-const port = process.env.PORT || 8000;
+async function main() {
+  const config = loadConfig();
+  const logger = createLogger(config.LOG_LEVEL);
+  await connectDb(config.MONGODB_URI);
 
-app.get("/hello", (req, res) => {
-  res.send("Hello!");
-});
+  const app = createApp({ config, logger, payments: createPaymentGateway(config) });
+  const server = app.listen(config.PORT, (error) => {
+    if (error) throw error;
+    logger.info({ port: server.address().port }, "server started");
+  });
+  // Longer than the load balancer's 60-second idle timeout, which avoids stray 502 responses.
+  server.keepAliveTimeout = 65_000;
 
-app.use("/api/cars/", require("./Routes/carsRoutes"));
-//refresh error
-app.use("/booking/api/cars/", require("./Routes/carsRoutes"));
-app.use("/editcar/api/cars/", require("./Routes/carsRoutes"));
-app.use("/api/users/", require("./Routes/usersRoutes"));
-app.use("/booking/api/bookings/", require("./Routes/bookingsRoute"));
-app.use("/api/bookings/", require("./Routes/bookingsRoute"));
+  let stopping = false;
+  const shutdown = (signal) => {
+    if (stopping) return;
+    stopping = true;
+    logger.info({ signal }, "shutting down");
+    setTimeout(() => process.exit(1), SHUTDOWN_LIMIT_MS).unref();
+    server.close(async () => {
+      await disconnectDb();
+      logger.info("stopped");
+      process.exit(0);
+    });
+    server.closeIdleConnections();
+  };
+  process.on("SIGTERM", shutdown);
+  process.on("SIGINT", shutdown);
+}
 
-app.listen(port, () => {
-  console.log(`Server is running at port: ${port} `);
+main().catch((error) => {
+  console.error(error.message);
+  process.exit(1);
 });
