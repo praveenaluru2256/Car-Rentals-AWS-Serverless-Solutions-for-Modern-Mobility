@@ -36,8 +36,9 @@ address. With that corrected and Stripe replaced by a stub, I confirmed:
 
 The dependencies had 6 known vulnerabilities, 2 of them critical. There are none in the current `npm audit`.
 
-The report also describes Amazon RDS, Lambda, API Gateway, microservices and bcrypt. None of them are in the code we
-saved, so this repository does not claim them. bcrypt is used now.
+The report also describes Amazon S3, RDS, Lambda, API Gateway, microservices and bcrypt. Our user guides show an S3
+bucket, a MySQL database on RDS and a Lambda function being created in the AWS console, but the code we saved does not
+use any of them, so this repository does not claim them. bcrypt is used now.
 
 ## What is new
 
