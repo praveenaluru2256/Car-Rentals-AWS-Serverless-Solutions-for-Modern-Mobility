@@ -1,4 +1,4 @@
-# Car Rental Platform
+# Car Rentals: AWS Serverless Solutions for Modern Mobility
 
 [![CI](https://github.com/praveenaluru2256/car-rental-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/praveenaluru2256/car-rental-platform/actions/workflows/ci.yml)
 
